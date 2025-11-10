@@ -80,11 +80,16 @@ On both **single-core** and **multi-core** systems:
 ### Using `synchronized`
 
 ```java
-synchronized(lock) {
-    if (availableTickets > 0) {
+ReentrantLock lock = new ReentrantLock();
+lock.lock();
+try {
+    // critical section
+   if (availableTickets > 0) {
         bookTicket();
         availableTickets--;
     }
+} finally {
+    lock.unlock();
 }
 ```
 
