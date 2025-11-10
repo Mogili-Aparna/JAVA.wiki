@@ -64,8 +64,8 @@ Now consider a shared variable scenario:
 ```java
 int availableTickets = 1;
 
-Thread t1 = new Thread(() -> { ... update availableTickets ... });
-Thread t2 = new Thread(() -> { ... update availableTickets ... });
+Thread t1 = new Thread(() -> { ... updateAvailableTickets ... });
+Thread t2 = new Thread(() -> { ... updateAvailableTickets ... });
 ```
 
 On both **single-core** and **multi-core** systems:
@@ -82,14 +82,16 @@ On both **single-core** and **multi-core** systems:
 ```java
 ReentrantLock lock = new ReentrantLock();
 lock.lock();
-try {
-    // critical section
-   if (availableTickets > 0) {
-        bookTicket();
-        availableTickets--;
+void updateAvailableTickets(){
+  try {
+       // critical section
+       if (availableTickets > 0) {
+          bookTicket();
+          availableTickets--;
+      }
+    } finally {
+      lock.unlock();
     }
-} finally {
-    lock.unlock();
 }
 ```
 
